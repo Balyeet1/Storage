@@ -99,6 +99,7 @@ class _SpaceDetailScreenState extends State<SpaceDetailScreen> {
               onOpen: _showUnitSheet,
               onEdit: _showEditUnitDialog,
               onPersist: data.updateUnit,
+              onDeleteUnit: _confirmDeleteUnit,
               onAddOpening: (type, side, position) => data.addOpening(
                 spaceId: widget.space.id,
                 type: type,
@@ -906,6 +907,7 @@ class _UnitFloorplan extends StatefulWidget {
   final void Function(StorageUnit) onOpen;
   final void Function(StorageUnit) onEdit;
   final Future<void> Function(StorageUnit) onPersist;
+  final Future<void> Function(StorageUnit) onDeleteUnit;
   final Future<void> Function(String type, String side, double position)
       onAddOpening;
   final Future<void> Function(String id) onDeleteOpening;
@@ -926,6 +928,7 @@ class _UnitFloorplan extends StatefulWidget {
     required this.onOpen,
     required this.onEdit,
     required this.onPersist,
+    required this.onDeleteUnit,
     required this.onAddOpening,
     required this.onDeleteOpening,
     required this.onAddFurniture,
@@ -1203,6 +1206,31 @@ class _UnitFloorplanState extends State<_UnitFloorplan> {
                         Icons.rotate_right,
                         size: 16,
                         color: AppColors.primary,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            if (_canMoveUnits)
+              Positioned(
+                left: 2,
+                bottom: 2,
+                child: Tooltip(
+                  message: 'Remover',
+                  child: GestureDetector(
+                    onTap: () => widget.onDeleteUnit(u),
+                    child: Container(
+                      width: 26,
+                      height: 26,
+                      decoration: BoxDecoration(
+                        color: AppColors.surface,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: AppColors.danger),
+                      ),
+                      child: const Icon(
+                        Icons.delete_outline,
+                        size: 16,
+                        color: AppColors.danger,
                       ),
                     ),
                   ),
